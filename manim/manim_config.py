@@ -14,22 +14,15 @@ Text.set_default(font=FONT_NAME)
 # Set Latex Custom handwriting font
 def get_handwriting_template(font_dir=FONT_DIR):
     """
-    Generates and returns a fully configured XeLaTeX TexTemplate 
+    Generates and returns a fully configured LuaLaTex TexTemplate 
     for custom handwriting fonts and math styles.
     """
 
     FONT_DIR_PATH = os.path.abspath(font_dir) + "/"
 
-    # nitialize XeLaTeX configuration
+    # initialize LuaLaTex configuration
     handwriting_template = TexTemplate()
-    handwriting_template.tex_compiler = "xelatex"
-    handwriting_template.output_format = ".pdf"
-
-    # Tell Manim's dvisvgm tool to switch into PDF compilation mode
-    # Without this Manim will crash when converting XelaTeX to SVG.
-    handwriting_template.post_process_command = "dvisvgm --pdf"
-    handwriting_template.output_format = ".xdv"  # MUST be .xdv, not .pdf
-    handwriting_template.extra_compile_args = ["-no-pdf"] # Stops PDF generation
+    handwriting_template.tex_compiler = "lualatex"
     
     # Add required package imports
     handwriting_template.add_to_preamble(r"\usepackage{amsmath}")
