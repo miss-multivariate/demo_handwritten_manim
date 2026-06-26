@@ -1,0 +1,70 @@
+\documentclass{article}
+\usepackage{hologo} % Access the XeLaTeX logo
+\usepackage{amsmath}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{unicode-math}
+
+% Uncomment to import your custom handwriting
+\usepackage{handwriting}
+
+% ------------------------------
+
+\title{Using Custom Fonts with \hologo{XeLaTeX}}
+\author{Miss Multivariate}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+This document demonstrates a \underline{custom} mathematical handwriting font configured for LaTeX.
+
+\section{Basic Characters}
+
+\subsection{Alphanumerics \& Typography}
+\begin{itemize}
+    \item \textbf{Numbers:} \text{1234567890}
+    \item \textbf{Uppercase Latin:} \text{ABCDEFGHIJKLMNOPQRSTUVWXYZ}
+    \item \textbf{Lowercase Latin:} \text{abcdefghijklmnopqrstuvwxyz}
+    \item \textbf{Punctuation:} \text{( ) `` '' ` ' ! ? - , . : ;}
+\end{itemize}
+
+\subsection{Greek Math Alphabets}
+\begin{itemize}
+    \item \textbf{Uppercase Greek:} $\Gamma \Delta \Theta \Lambda \Xi \Pi \Sigma \Upsilon \Phi \Psi \Omega$
+    \item \textbf{Lowercase Greek:} $\alpha \beta \gamma \delta \epsilon \zeta \eta \theta \iota \kappa \lambda \mu \nu \xi o \pi \rho \sigma \tau \upsilon \phi \chi \psi \omega \varphi$
+\end{itemize}
+
+\subsection{Operators \& Relations}
+\begin{itemize}
+    \item \textbf{Arithmetic:} $+ \quad - \quad = \quad \times \quad \div \quad \cdot \quad \circ \quad \pm \quad \mp$
+    \item \textbf{Standard Inequalities:} $< \quad > \quad \leq \quad \geq$
+    \item \textbf{Negations:} $\neq \quad \not< \quad \not> \quad \not\leq \quad \not\geq$
+\end{itemize}
+
+\subsection{Other Elements}
+\begin{itemize}
+    \item \textbf{Blackboard Bold:} $\mathbb{N} \quad \mathbb{Z} \quad \mathbb{Q} \quad \mathbb{R} \quad \mathbb{C}$
+    \item \textbf{Dotless i and j:} $\imath \quad \jmath$
+    \item \textbf{Hat and Vec:} $\hat{\imath} \quad \vec{\jmath}$
+    \item \textbf{Miscellaneous:} $\partial \quad \nabla \quad \emptyset \quad \to \quad \mapsto \quad \implies \quad \in \quad \notin \quad \approx \quad \infty$
+\end{itemize}
+
+\section{Test Equations}
+
+\begin{itemize}
+    \item $\mathbf{v} = ( v_1, v_2, v_3 ) = v_1\mathbf{\hat{\imath}} + v_2\mathbf{\hat{\jmath}} + v_3\mathbf{\hat{k}}$
+    \item $\displaystyle \int_a^b \dfrac{f(x)}{g(x)} ~dx$
+    \item $\mathbf{u} \cdot \mathbf{v} = |\mathbf{u}| |\mathbf{v}| \cos\theta$
+    \item 
+    \[
+    M = \begin{bmatrix} 
+    u_1 & u_2 & u_3 \\ 
+    v_1 & v_2 & v_3 \\
+    w_1 & w_2 & w_3
+    \end{bmatrix}
+    \]
+\end{itemize}
+
+\end{document}

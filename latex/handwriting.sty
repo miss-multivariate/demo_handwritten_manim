@@ -1,0 +1,142 @@
+\ProvidesPackage{handwriting}[Custom Handwriting Font Configuration]
+
+\RequirePackage{amsmath}
+\RequirePackage{amsfonts}
+\RequirePackage{amssymb}
+\RequirePackage{unicode-math}
+
+% --- Packages for optional hand drawing style vinculum ---
+% \RequirePackage{tikz}
+% \usetikzlibrary{decorations.pathmorphing}
+
+% --- Macro Fixes for Mis-Mapped Glyphs ---
+\AtBeginDocument{
+  % Fix for dotless i
+  \renewcommand{\imath}{\text{\fontspec{CustomFont-Regular}[Path=../CustomFontFiles/, Extension=.otf]\symbol{"1D6A4}}}
+  % Fix for dotless j
+  \renewcommand{\jmath}{\text{\fontspec{CustomFont-Regular}[Path=../CustomFontFiles/, Extension=.otf]\symbol{"1D6A5}}}
+  % Fix for mathbb letters (R, N, C, Q, Z) (Checks the argument dynamically)
+  \let\oldmathbb\mathbb
+  \renewcommand{\mathbb}[1]{%
+    \ifx\relax#1\relax
+    \oldmathbb{#1}% Handle empty arguments safely
+    \else
+    % Check for R (Real Numbers - U+211D)
+    \ifx#1R\text{\fontspec{CustomFont-Regular}[Path=../CustomFontFiles/, Extension=.otf]\symbol{"211D}}%
+    \else
+    % Check for N (Natural Numbers - U+2115)
+    \ifx#1N\text{\fontspec{CustomFont-Regular}[Path=../CustomFontFiles/, Extension=.otf]\symbol{"2115}}%
+    \else
+    % Check for C (Complex Numbers - U+2102)
+    \ifx#1C\text{\fontspec{CustomFont-Regular}[Path=../CustomFontFiles/, Extension=.otf]\symbol{"2102}}%
+    \else
+    % Check for Q (Rational Numbers - U+211A)
+    \ifx#1Q\text{\fontspec{CustomFont-Regular}[Path=../CustomFontFiles/, Extension=.otf]\symbol{"211A}}%
+    \else
+    % Check for Z (Integers - U+2124)
+    \ifx#1Z\text{\fontspec{CustomFont-Regular}[Path=../CustomFontFiles/, Extension=.otf]\symbol{"2124}}%
+    \else
+    \oldmathbb{#1}% Default fallback for any other letters
+    \fi
+    \fi
+    \fi
+    \fi
+    \fi
+    \fi
+  }
+
+}
+
+% =========================================================================
+% 1. MAIN & MATH FONT CONFIGURATION (XeLaTeX)
+% =========================================================================
+
+% use handwriting for normal text
+\setmainfont{CustomFont}[
+  Path=../CustomFontFiles/,
+  Extension = .otf,
+  UprightFont=*-Regular,
+  BoldFont=*-Regular,
+  ItalicFont=*-Regular,
+  BoldItalicFont=*-Regular
+]
+
+% Set a fallback math font as universal baseline
+% This must be a fully featured, complete OpenType Math baseline font to initialize the entire TeX math engine
+\setmathfont{latinmodern-math.otf}
+
+% Load Pennstander math font on top
+% This takes over control of layout spacing rules e.g. fraction lines
+\setmathfont{PennstanderMath-Light.otf}[
+  Path=../CustomFontFiles/
+]
+
+% Layer handwriting font on top
+% The limited range prevents it from trying to override layout rules,
+% which would fail since no layout rules were configured in this font
+\setmathfont{CustomFont-Regular}[
+  Path=../CustomFontFiles/,
+  Extension = .otf,
+  range={
+    "0000-"FFFF,
+    up,
+    sfup,
+    it,
+    bfup,
+    bfit
+  }
+]
+
+% Layer Pennstander again on top for only delimiters and scalable symbols
+\setmathfont{PennstanderMath-Light.otf}[
+  Path=../CustomFontFiles/,
+  range={
+    "0028, % Left Parenthesis (
+    "0029, % Right Parenthesis )
+    "005B, % Left Square Bracket [
+    "005D, % Right Square Bracket ]
+    "007B, % Left Curly Brace {
+    "007D, % Right Curly Brace }
+    "2308-"230B, % Ceilings and Floors (lceil, rceil, lfloor, rfloor)
+    "27E8-"27E9,  % Mathematical Angle Brackets (<, >)
+    % --- Scalable Mathematical Operators ---
+    "222B-"2233, % Integrals (Includes \int, \iint, \iiint, \oint)
+    "2211,        % N-Ary Summation (\sum)
+    "220F,        % N-Ary Product (\prod)
+    "2210,        % Coproduct (\coprod)
+    "22C0-"22C3,   % Big logical operators (\bigwedge, \bigvee, \bigcap, \bigcup)
+    % --- Magnitude Bars & Norms ---
+    "007C,        % Single Vertical Bar | -> Used for \lvert, \rvert, absolute value
+    "2016,        % Double Vertical Bar ‖ -> Used for \lVert, \rVert, vector norms
+    "2223, "2225, % Relations (\mid, \parallel)
+  }
+]
+
+% =========================================================================
+% OPTIONAL: HANDWRITING VINCULUM (FRACTION LINE) REDEFINITION
+% Uncomment this (and the two packages at the top)
+% if you want a faux hand drawn fraction line.
+% This method not work in Manim, however.
+% =========================================================================
+% \let\oldfrac\frac
+% \renewcommand{\frac}[2]{%
+%   \setbox0=\hbox{$#1$}%
+%   \setbox1=\hbox{$#2$}%
+%   \ifdim\wd0>\wd1 \dimen0=\wd0 \else \dimen0=\wd1 \fi
+%   \advance\dimen0 by 2pt % Slight padding on the sides of the line
+%   %
+%   \begingroup
+%   \renewcommand{\arraystretch}{0} % Strips font padding to bring text closer
+%   \begin{array}{c}
+%     #1 \\[0.2ex] % Adjust this to move the Numerator UP or DOWN
+%     \begin{tikzpicture}[baseline={([yshift=-.5ex]current bounding box.center)}]
+%       \draw[
+%         thick,
+%         decorate,
+%         decoration={random steps, amplitude=0.2pt, segment length=3pt}
+%       ] (0,0) -- (\the\dimen0,0);
+%     \end{tikzpicture} \\[0.1ex] % Adjust this to move the Denominator UP or DOWN
+%     #2
+%   \end{array}%
+%   \endgroup
+% }
