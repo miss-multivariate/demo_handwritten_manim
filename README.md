@@ -1,6 +1,7 @@
 <img width="434" height="121" alt="Using Custom Handwriting Fonts with Manim and LaTeX" src="https://github.com/user-attachments/assets/905bdc36-1e8b-438b-b059-0a78f5f9dc72" />
 
-<img width="720" height="405" alt="Sample Manim Scene with Custom Handwriting Font" src="https://github.com/user-attachments/assets/6c6f59ca-be93-4af2-a3ef-4280cf6b43f9" />
+<img width="720" height="405" alt="Sample Manim Scene with Custom Handwriting Font" src="https://github.com/user-attachments/assets/696ca67a-3994-49d1-a35b-2f5d88801a7f" />
+
 
 ## Using Your Own Handwriting Font
 This repository includes a sample `CustomFont-Regular.otf` file. You can easily swap this out with your own handwriting font:
