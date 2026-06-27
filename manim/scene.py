@@ -16,7 +16,7 @@ class HandwritingExample(Scene):
         ftli_title.next_to(title_text, DOWN, buff=0.8)
         
         ftli_eq = MathTex(
-            r"\int_a^b \nabla f \cdot d\mathbf{r} = f(\mathbf{b}) - f(\mathbf{a})",
+            r"\int_a^b \nabla f \cdot d\vec{r} = f(\vec{r}(b)) - f(\vec{r}(a))",
             font_size=60
         ).next_to(ftli_title, DOWN, buff=0.5)
 
@@ -27,7 +27,7 @@ class HandwritingExample(Scene):
         greens_title.next_to(title_text, DOWN, buff=0.8)
 
         greens_eq = MathTex(
-            r"\oint_{C} (P\,dx + Q\,dy) = \iint_{D} \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right) dA",
+            r"\iint_{D} \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right) dA = \oint_{\partial D} (P\,dx + Q\,dy)",
             font_size=60
         ).next_to(greens_title, DOWN, buff=0.5)
 
@@ -41,7 +41,7 @@ class HandwritingExample(Scene):
         stokes_title.next_to(title_text, DOWN, buff=0.8)
 
         stokes_eq = MathTex(
-            r"\oint_{\partial S} \mathbf{F} \cdot d\mathbf{r} = \iint_S (\nabla \times \mathbf{F}) \cdot d\mathbf{S}",
+            r"\oint_{\partial S} \vec{F} \cdot d\vec{r} = \iint_S (\nabla \times \vec{F}) \cdot d\vec{S}",
             font_size=60
         ).next_to(stokes_title, DOWN, buff=0.5)
 
@@ -55,7 +55,7 @@ class HandwritingExample(Scene):
         div_title.next_to(title_text, DOWN, buff=0.8)
 
         div_eq = MathTex(
-            r"\iiint_V (\nabla \cdot \mathbf{F}) \, dV = \iint_{\partial V} \mathbf{F} \cdot d\mathbf{S}",
+            r"\iiint_V (\nabla \cdot \vec{F}) \, dV = \iint_{\partial V} \vec{F} \cdot d\vec{S}",
             font_size=60
         ).next_to(div_title, DOWN, buff=0.5)
 
