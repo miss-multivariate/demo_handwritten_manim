@@ -18,8 +18,12 @@ Supporting these symbols properly requires a difficult configuration of custom O
 
 <img width="531" height="738" alt="image" src="https://github.com/user-attachments/assets/83167868-38bb-46a9-828b-5bc8b9aef456" />
 
+The easiest way to get the correct unicode characters from your desired set of LaTeX commands is simply to compile a LaTeX document, then highlight and copy all the resulting characters.
+
+You can paste the characters into Calligraphr’s automatic template generator. (Templates → Arbitrary characters → Add)
+
 ## LuaLaTeX or XeLaTeX Requirement
-To render custom OpenType (`.otf`) fonts, you **must use the LuaLaTeX or XeLaTeX compiler engine**, not the standard `pdfLaTeX` compiler.
+To render custom OpenType (`.otf`) fonts, you **must use the `LuaLaTeX` or `XeLaTeX` compiler engine**, not the standard `pdfLaTeX` compiler.
 
 Ensure your LaTeX editor (like VS Code's LaTeX Workshop) is configured to build with lualatex or xelatex.
 
@@ -50,3 +54,4 @@ For instance, add this to `settings.json` if you are using VSCode with the LaTeX
     ],
     "latex-workshop.latex.recipe.default": "XeLaTeX Build",
 ```
+If a glyph looks wrong, then there is a bad glyph mapping. Due to a quirk of unicode-math, this this will happen for \mathbb, \mathcal, \mathfrak symbols, and a handful of other symbols. If this is the case, you can tell fontspec to override the mapping, as shown in `latex/handwriting.sty`.  
